@@ -14,7 +14,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email Us',
-      details: ['Naveendesign167@gmail.com'],
+      details: ['Novadesignnstudio@gmail.com'],
       description: 'We reply within 24 hours'
     },
     {
@@ -53,36 +53,64 @@ const Contact = () => {
       </section>
 
       {/* Contact Info Cards */}
-      <section className="py-20 bg-white dark:bg-gray-900">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            {contactInfo.map((info, index) => (
-              <motion.div
-                key={info.title}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="text-center p-6 bg-beige-50 dark:bg-gray-800 rounded-2xl"
-              >
-                <div className="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <info.icon className="text-white" size={24} />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                  {info.title}
-                </h3>
-                {info.details.map((detail, i) => (
-                  <p key={i} className="text-gray-600 dark:text-gray-300 mb-1">
-                    {detail}
-                  </p>
-                ))}
-                <p className="text-sm text-amber-600 dark:text-amber-400 mt-2">
-                  {info.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+   <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+  {contactInfo.map((info, index) => (
+    <motion.a
+      key={info.title}
+      href={info.link}
+      target={info.external ? "_blank" : "_self"}
+      rel={info.external ? "noopener noreferrer" : ""}
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{
+        y: -8,
+        scale: 1.03,
+      }}
+      whileTap={{ scale: 0.98 }}
+      transition={{
+        duration: 0.6,
+        delay: index * 0.1,
+      }}
+      className="
+        text-center
+        p-8
+        bg-beige-50 dark:bg-gray-800
+        rounded-2xl
+        shadow-sm
+        hover:shadow-xl
+        transition-all
+        duration-300
+        cursor-pointer
+        block
+      "
+    >
+      {/* Icon */}
+      <div className="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-6">
+        <info.icon className="text-white" size={24} />
+      </div>
+
+      {/* Title */}
+      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+        {info.title}
+      </h3>
+
+      {/* Details */}
+      {info.details.map((detail, i) => (
+        <p
+          key={i}
+          className="text-gray-600 dark:text-gray-300 mb-1 text-lg"
+        >
+          {detail}
+        </p>
+      ))}
+
+      {/* Description */}
+      <p className="text-amber-600 dark:text-amber-400 mt-4">
+        {info.description}
+      </p>
+    </motion.a>
+  ))}
+</div>
 
       {/* Contact Form */}
       <ContactForm />

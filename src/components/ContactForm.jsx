@@ -6,8 +6,8 @@ import { Phone, Mail, MapPin, Send } from "lucide-react";
 const ContactForm = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
-  // Paste your Web3Forms access key here
-const GOOGLE_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+  // Web3Forms access key
+  const WEB3FORMS_ACCESS_KEY = "28daed1f-7ca6-4aad-ac88-2ba46a138254";
 
 
   const [formData, setFormData] = useState({
@@ -33,7 +33,7 @@ const GOOGLE_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
     setStatusMessage("");
 
     const data = {
-      access_key: GOOGLE_SCRIPT_URL,
+      access_key: WEB3FORMS_ACCESS_KEY,
       ...formData
     };
 
@@ -104,7 +104,7 @@ const GOOGLE_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Email Us</h3>
-                <p className="text-gray-600 dark:text-gray-300">Naveendesign167@gmail.com</p>
+                <p className="text-gray-600 dark:text-gray-300">Novadesignnstudio@gmail.com</p>
               </div>
             </div>
 
@@ -141,7 +141,7 @@ const GOOGLE_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
                     type="text"
                     id="name"
                     name="name"
-                    placeholder="John Doe"
+                    placeholder=""
                     value={formData.name}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300"
@@ -156,7 +156,7 @@ const GOOGLE_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
                     type="email"
                     id="email"
                     name="email"
-                    placeholder="you@example.com"
+                    placeholder=""
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300"
@@ -173,7 +173,7 @@ const GOOGLE_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
                   type="tel"
                   id="phone"
                   name="phone"
-                  placeholder="+91 98765 43210"
+                  placeholder=""
                   value={formData.phone}
                   onChange={handleChange}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300"
